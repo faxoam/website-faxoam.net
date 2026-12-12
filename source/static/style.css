@@ -1,0 +1,126 @@
+@font-face {
+    font-family: "Noto Sans";
+    src: url("/static/fonts/NotoSans-VariableFont.ttf") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
+:root {
+    --bg: #000;
+    --fg: #efe5c0;
+    --muted: #a89984;
+    --accent: #ff8c00;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans", monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0 16px;
+    overflow-wrap: anywhere;
+}
+
+.page {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 16px 0;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin: 1.2em 0 0.5em;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin: 1.5em 0 0.5em;
+}
+
+hr {
+    border: 0;
+    border-top: 1px dashed var(--fg);
+    margin: 1.5em 0;
+}
+
+.site-name {
+    font-size: 1.2rem;
+    margin: 0.5em 0 0;
+    color: var(--fg);
+}
+
+.nav {
+    margin: 0.5em 0 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.date {
+    margin: 0 0 1em;
+}
+
+.read-more {
+    text-align: right;
+}
+
+footer {
+    font-size: 0.9rem;
+}
+
+footer {
+    color: var(--muted);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.avatar {
+    float: left;
+    width: 96px;
+    margin: 0 16px 8px 0;
+    border: 1px solid var(--fg);
+    image-rendering: pixelated;
+}
+
+.places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.places p {
+    display: contents;
+    margin: 0;
+}
+
+.places img {
+    width: 88px;
+    height: 31px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+pre {
+    overflow-x: auto;
+    border: 1px dashed var(--fg);
+    padding: 8px;
+}
