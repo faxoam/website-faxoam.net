@@ -34,6 +34,8 @@ This is a list websites and/or tools I find cool.
 
 [![BMH Online](/static/img/buttons/bmhonline_button.gif)](https://bmh.neocities.org/)
 
+[![Nenrikido](/static/img/buttons/nenrikido_button.gif)](https://nenrikido.neocities.org/)
+
 </div>
 
 # Links
