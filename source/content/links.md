@@ -36,7 +36,7 @@ This is a list websites and/or tools I find cool.
 
 [![Nenrikido](/static/img/buttons/nenrikido_button.gif)](https://nenrikido.neocities.org/)
 
-[![Nenrikido](/static/img/buttons/myrrh_button.gif)](https://myrrh.city/)
+[![Myrrh](/static/img/buttons/myrrh_button.png)](https://myrrh.city/)
 
 </div>
 
