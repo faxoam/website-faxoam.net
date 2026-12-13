@@ -57,21 +57,6 @@ def clear_directories():
     for file in final_files:
         if file.exists():
             file.unlink()
-    # file_index = site_dir / "index.html"
-    # if os.path.exists(file_index):
-    #     os.remove(file_index)
-    #     print(f"The file {file_index} has been deleted successfully.")
-    # else:
-    #     print(f"The file {file_index} does not exist.")
-
-    # file_404 = site_dir / "404.html"
-    # if os.path.exists(file_404):
-    #     os.remove(file_404)
-    #     print(f"The file {file_404} has been deleted successfully.")
-    # else:
-    #     print(f"The file {file_404} does not exist.")
-
-    # print("")
 
 def make_about():
     html, meta = convert(cont_dir / "about.md")
@@ -126,14 +111,14 @@ def make_settings():
     shutil.copytree(stat_dir, site_dir / "static")
 
 clear_directories()
-# make_about()
-# make_links()
-# make_404()
-# make_galery()
+make_about()
+make_links()
+make_404()
+make_galery()
 
 # posts = make_blog_posts()
 # posts.sort(key=lambda p: p["date"], reverse=True)
 
 # make_blog_index(posts)
 
-# make_settings()
+make_settings()
