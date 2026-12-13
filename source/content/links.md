@@ -40,6 +40,8 @@ This is a list websites and/or tools I find cool.
 
 [![Datakra](/static/img/buttons/datakrash_button.gif)](https://88x31.datakra.sh/)
 
+[![Karma Computer](/static/img/buttons/karma-computer.webp)](https://karma.computer/)
+
 </div>
 
 # Links
