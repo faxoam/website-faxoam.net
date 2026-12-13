@@ -96,14 +96,14 @@ img {
     image-rendering: pixelated;
 }
 
-.places, .gallery {
+.places, .gallery, .book {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
 }
 
-.places p, .gallery p {
+.places p, .gallery p, .book p {
     display: contents;
     margin: 0;
 }
@@ -115,6 +115,12 @@ img {
 
 .gallery img {
     width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.book img {
+    width: 100px;
     height: 150px;
     object-fit: cover;
 }

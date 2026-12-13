@@ -9,10 +9,11 @@ blog_dir = Path("source/content/blog")
 temp_dir = Path("source/templates")
 stat_dir = Path("source/static")
 gall_dir = Path("source/gallery")
+libr_dir = Path("source/library")
 site_dir = Path("")
 
 source_paths = [
-    cont_dir, blog_dir, temp_dir, stat_dir, gall_dir, site_dir
+    cont_dir, blog_dir, temp_dir, stat_dir, gall_dir, site_dir, libr_dir
 ]
 
 base_temp = (temp_dir / "base.html").read_text(encoding="utf-8")
@@ -26,9 +27,10 @@ final_dir_links = (site_dir / "links")
 final_dir_blog = (site_dir / "blog")
 final_dir_static = (site_dir / "static")
 final_dir_gallery = (site_dir / "gallery")
+final_dir_library = (site_dir / "library")
 
 final_directories = [
-    final_dir_posts, final_dir_links, final_dir_blog, final_dir_static, final_dir_gallery
+    final_dir_posts, final_dir_links, final_dir_blog, final_dir_static, final_dir_gallery, final_dir_library
 ]
 
 # output root files
@@ -80,6 +82,12 @@ def make_gallery():
     final_dir_gallery.mkdir(parents=True, exist_ok=True)
     (final_dir_gallery / "index.html").write_text(render(body, meta["title"][0]), encoding="utf-8")
 
+def make_library():
+    html, meta = convert(cont_dir / "library.md")
+    body = page_temp.replace("{{ title }}", meta["title"][0]).replace("{{ content }}", html)
+    final_dir_library.mkdir(parents=True, exist_ok=True)
+    (final_dir_library / "index.html").write_text(render(body, meta["title"][0]), encoding="utf-8")
+
 def make_blog_posts():
     posts = []
     for file in blog_dir.glob("*.md"):
@@ -115,6 +123,7 @@ make_about()
 make_links()
 make_404()
 make_gallery()
+make_library()
 
 # posts = make_blog_posts()
 # posts.sort(key=lambda p: p["date"], reverse=True)
