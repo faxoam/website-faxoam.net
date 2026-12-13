@@ -96,14 +96,14 @@ img {
     image-rendering: pixelated;
 }
 
-.places {
+.places, .gallery {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
 }
 
-.places p {
+.places p, .gallery p {
     display: contents;
     margin: 0;
 }
@@ -111,6 +111,12 @@ img {
 .places img {
     width: 88px;
     height: 31px;
+}
+
+.gallery img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
 }
 
 .center {

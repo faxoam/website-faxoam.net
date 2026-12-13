@@ -8,6 +8,7 @@ cont_dir = Path("source/content")
 blog_dir = Path("source/content/blog")
 temp_dir = Path("source/templates")
 stat_dir = Path("source/static")
+gall_dir = Path("source/gallery")
 site_dir = Path("")
 
 base_temp = (temp_dir / "base.html").read_text(encoding="utf-8")
@@ -19,6 +20,7 @@ final_dir_posts = (site_dir / "posts")
 final_dir_links = (site_dir / "links")
 final_dir_blog = (site_dir / "blog")
 final_dir_static = (site_dir / "static")
+final_dir_gallery = (site_dir / "gallery")
 
 def render(body, title):
     result = base_temp.replace("{{ title }}", title).replace("{{ content }}", body)
@@ -46,6 +48,10 @@ def clear_directories():
     if final_dir_static.exists():
         shutil.rmtree(final_dir_static)
         print(f"The folder {final_dir_static} has been deleted successfully.")
+
+    if final_dir_gallery.exists():
+        shutil.rmtree(final_dir_gallery)
+        print(f"The folder {final_dir_gallery} has been deleted successfully.")
 
     file_index = site_dir / "index.html"
     if os.path.exists(file_index):
@@ -78,6 +84,13 @@ def make_links():
     body = page_temp.replace("{{ title }}", meta["title"][0]).replace("{{ content }}", html)
     final_dir_links.mkdir(parents=True, exist_ok=True)
     (final_dir_links / "index.html").write_text(render(body, meta["title"][0]), encoding="utf-8")
+
+def make_galery():
+    html, meta = convert(cont_dir / "gallery.md")
+    body = page_temp.replace("{{ title }}", meta["title"][0]).replace("{{ content }}", html)
+    final_dir_gallery.mkdir(parents=True, exist_ok=True)
+    (final_dir_gallery / "index.html").write_text(render(body, meta["title"][0]), encoding="utf-8")
+
 
 def make_blog_posts():
     posts = []
@@ -113,6 +126,7 @@ clear_directories()
 make_about()
 make_links()
 make_404()
+make_galery()
 
 # posts = make_blog_posts()
 # posts.sort(key=lambda p: p["date"], reverse=True)
