@@ -125,9 +125,8 @@ make_404()
 make_gallery()
 make_library()
 
-# posts = make_blog_posts()
-# posts.sort(key=lambda p: p["date"], reverse=True)
-
-# make_blog_index(posts)
+posts = make_blog_posts()
+posts.sort(key=lambda p: p["date"], reverse=True)
+make_blog_index(posts)
 
 make_settings()
