@@ -1,4 +1,4 @@
-title: about me
+title: About me
 
 <img class="avatar" src="/static/img/avatar-lowfi.png" alt="Pixelated avatar">
 
