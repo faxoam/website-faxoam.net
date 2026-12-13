@@ -11,16 +11,33 @@ stat_dir = Path("source/static")
 gall_dir = Path("source/gallery")
 site_dir = Path("")
 
+source_paths = [
+    cont_dir, blog_dir, temp_dir, stat_dir, gall_dir, site_dir
+]
+
 base_temp = (temp_dir / "base.html").read_text(encoding="utf-8")
 page_temp = (temp_dir / "page.html").read_text(encoding="utf-8")
 post_temp = (temp_dir / "post.html").read_text(encoding="utf-8")
 blog_temp = (temp_dir / "blog.html").read_text(encoding="utf-8")
 
+# output root folders
 final_dir_posts = (site_dir / "posts")
 final_dir_links = (site_dir / "links")
 final_dir_blog = (site_dir / "blog")
 final_dir_static = (site_dir / "static")
 final_dir_gallery = (site_dir / "gallery")
+
+final_directories = [
+    final_dir_posts, final_dir_links, final_dir_blog, final_dir_static, final_dir_gallery
+]
+
+# output root files
+file_404 = (site_dir / "404.html")
+file_index = (site_dir / "index.html")
+
+final_files = [
+    file_404, file_index
+]
 
 def render(body, title):
     result = base_temp.replace("{{ title }}", title).replace("{{ content }}", body)
@@ -33,41 +50,28 @@ def convert(path):
     return (html, md.Meta)
 
 def clear_directories():
-    if final_dir_posts.exists():
-        shutil.rmtree(final_dir_posts)
-        print(f"The folder {final_dir_posts} has been deleted successfully.")
+    for directory in final_directories:
+        if directory.exists():
+            shutil.rmtree(directory)
 
-    if final_dir_links.exists():
-        shutil.rmtree(final_dir_links)
-        print(f"The folder {final_dir_links} has been deleted successfully.")
+    for file in final_files:
+        if file.exists():
+            file.unlink()
+    # file_index = site_dir / "index.html"
+    # if os.path.exists(file_index):
+    #     os.remove(file_index)
+    #     print(f"The file {file_index} has been deleted successfully.")
+    # else:
+    #     print(f"The file {file_index} does not exist.")
 
-    if final_dir_blog.exists():
-        shutil.rmtree(final_dir_blog)
-        print(f"The folder {final_dir_blog} has been deleted successfully.")
+    # file_404 = site_dir / "404.html"
+    # if os.path.exists(file_404):
+    #     os.remove(file_404)
+    #     print(f"The file {file_404} has been deleted successfully.")
+    # else:
+    #     print(f"The file {file_404} does not exist.")
 
-    if final_dir_static.exists():
-        shutil.rmtree(final_dir_static)
-        print(f"The folder {final_dir_static} has been deleted successfully.")
-
-    if final_dir_gallery.exists():
-        shutil.rmtree(final_dir_gallery)
-        print(f"The folder {final_dir_gallery} has been deleted successfully.")
-
-    file_index = site_dir / "index.html"
-    if os.path.exists(file_index):
-        os.remove(file_index)
-        print(f"The file {file_index} has been deleted successfully.")
-    else:
-        print(f"The file {file_index} does not exist.")
-
-    file_404 = site_dir / "404.html"
-    if os.path.exists(file_404):
-        os.remove(file_404)
-        print(f"The file {file_404} has been deleted successfully.")
-    else:
-        print(f"The file {file_404} does not exist.")
-
-    print("")
+    # print("")
 
 def make_about():
     html, meta = convert(cont_dir / "about.md")
@@ -90,7 +94,6 @@ def make_galery():
     body = page_temp.replace("{{ title }}", meta["title"][0]).replace("{{ content }}", html)
     final_dir_gallery.mkdir(parents=True, exist_ok=True)
     (final_dir_gallery / "index.html").write_text(render(body, meta["title"][0]), encoding="utf-8")
-
 
 def make_blog_posts():
     posts = []
@@ -123,14 +126,14 @@ def make_settings():
     shutil.copytree(stat_dir, site_dir / "static")
 
 clear_directories()
-make_about()
-make_links()
-make_404()
-make_galery()
+# make_about()
+# make_links()
+# make_404()
+# make_galery()
 
 # posts = make_blog_posts()
 # posts.sort(key=lambda p: p["date"], reverse=True)
 
 # make_blog_index(posts)
 
-make_settings()
+# make_settings()
