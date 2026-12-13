@@ -6,7 +6,7 @@ Feel free to link to this website. You can use the button bellow. [Best practice
 
 <div class="places center" markdown="1">
 
-[![faxoam](/static/img/buttons/faxoam-88x31.png)](https://faxoam.net/)
+[![faxoam](/static/img/buttons/faxoam-88x31.png)]
 
 </div>
 
