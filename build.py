@@ -74,7 +74,7 @@ def make_links():
     final_dir_links.mkdir(parents=True, exist_ok=True)
     (final_dir_links / "index.html").write_text(render(body, meta["title"][0]), encoding="utf-8")
 
-def make_galery():
+def make_gallery():
     html, meta = convert(cont_dir / "gallery.md")
     body = page_temp.replace("{{ title }}", meta["title"][0]).replace("{{ content }}", html)
     final_dir_gallery.mkdir(parents=True, exist_ok=True)
@@ -114,7 +114,7 @@ clear_directories()
 make_about()
 make_links()
 make_404()
-make_galery()
+make_gallery()
 
 # posts = make_blog_posts()
 # posts.sort(key=lambda p: p["date"], reverse=True)
