@@ -6,7 +6,7 @@ Feel free to link to this website. You can use the button bellow. [Best practice
 
 <div class="places center" markdown="1">
 
-[![faxoam](/static/img/buttons/faxoam-88x31.png)]
+![faxoam](/static/img/buttons/faxoam-88x31.png)
 
 </div>
 
@@ -41,6 +41,10 @@ This is a list websites and/or tools I find cool.
 [![Datakra](/static/img/buttons/datakrash_button.gif)](https://88x31.datakra.sh/)
 
 [![Karma Computer](/static/img/buttons/karma-computer.webp)](https://karma.computer/)
+
+[![Midnight Reading](/static/img/buttons/midnight_reading_button.webp)](https://renkotsuban.com/)
+
+[![Bureau Mirror](/static/img/buttons/bureau_button.gif)](https://bureaumirror.neocities.org/)
 
 </div>
 
