@@ -3,9 +3,11 @@ import shutil
 from pathlib import Path
 import markdown
 import os
+from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 cont_dir = Path("source/content")
 blog_dir = Path("source/content/blog")
+libr_dir_items = Path("source/content/library")
 temp_dir = Path("source/templates")
 stat_dir = Path("source/static")
 gall_dir = Path("source/gallery")
@@ -13,7 +15,7 @@ libr_dir = Path("source/library")
 site_dir = Path("")
 
 source_paths = [
-    cont_dir, blog_dir, temp_dir, stat_dir, gall_dir, site_dir, libr_dir
+    cont_dir, blog_dir, temp_dir, stat_dir, gall_dir, site_dir, libr_dir, libr_dir_items
 ]
 
 base_temp = (temp_dir / "base.html").read_text(encoding="utf-8")
@@ -104,6 +106,19 @@ def make_blog_posts():
         posts.append({"title": title, "date": date, "slug": slug, "html": html, "excerpt": excerpt})
     return posts
 
+def make_library_posts():
+    for file in libr_dir_items.glob("*.md"):
+        html, meta = convert(file)
+        slug = file.stem[0:]
+        title = meta["title"][0]
+        date = meta["date"][0]
+        body = post_temp.replace("{{ title }}", title).replace("{{ date }}", date).replace("{{ content }}", html)
+        post_dir = final_dir_library / slug
+        post_dir.mkdir(parents=True, exist_ok=True)
+        (post_dir / "index.html").write_text(render(body, title), encoding="utf-8")
+        match = re.search(r"<p>.*?</p>", html, re.DOTALL)
+        excerpt = match.group(0) if match else html
+
 def make_blog_index(posts):
     all_html = ""
     tabs = "            "
@@ -125,8 +140,13 @@ make_404()
 make_gallery()
 make_library()
 
+make_library_posts()
+
 posts = make_blog_posts()
 posts.sort(key=lambda p: p["date"], reverse=True)
 make_blog_index(posts)
 
 make_settings()
+
+server = HTTPServer(("", 8000), SimpleHTTPRequestHandler)
+server.serve_forever()

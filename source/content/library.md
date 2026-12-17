@@ -14,7 +14,7 @@ These are some of my favorite books that I've read throughout the years.
 
 ![Leviathan](/static/img/books/leviathan.webp)
 
-![Meditations](/static/img/books/meditations.webp)
+[![Meditations](/static/img/books/meditations.webp)](/library/meditations/)
 
 ![Politics](/static/img/books/politics.webp)
 
