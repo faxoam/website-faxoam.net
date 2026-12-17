@@ -46,6 +46,8 @@ This is a list websites and/or tools I find cool.
 
 [![Bureau Mirror](/static/img/buttons/bureau_button.gif)](https://bureaumirror.neocities.org/)
 
+[![Bureau Mirror](/static/img/buttons/seirdy_88x31.gif)](https://seirdy.one/)
+
 </div>
 
 # Links
