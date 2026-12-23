@@ -6,7 +6,7 @@ These are some of my favorite books that I've read throughout the years.
 
 <div class="book center" markdown="1">
 
-![The Comunist Manifesto](/static/img/books/the_comunist_manifesto.webp)
+[![The Comunist Manifesto](/static/img/books/the_comunist_manifesto.webp)](/library/manifesto/)
 
 ![Diplomacy](/static/img/books/diplomacy.png)
 
