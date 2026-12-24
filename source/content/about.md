@@ -12,4 +12,4 @@ I'm a senior iOS developer, and I hold a BA in International Relations and an MS
 
 Some of my favorite things include my Seiko 5 Sports GMT, my Mazda Miata ND3, and my Lamy Safari - all equally important.
 
-Feel free to browse, and don't forget to check out the links page!
+Feel free to browse, and don't forget to check out the links page! I can be reached at webmaster@ this website
